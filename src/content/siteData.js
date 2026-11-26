@@ -812,6 +812,12 @@ export const SITE = {
   ],
   "log": [
     {
+      "date": "nov 26",
+      "year": "2026",
+      "body": "<p>locked down the appraiser's actual problem: they need to ditch the Qualtrics subscription and run regression + market segmentation on a daily MLS Grid feed instead. spent 8 rounds getting the full picture—9 Stats iQ projects, all the verbatim rules, parity checks (OLS matches to 10 sig figs), and the real close date semantics.</p>\n\n<p>accepted ADRs 0012–0016, which means we've got three adjustment methods the appraiser already verified, a versioned ruleset they authored, and a hard rule: overlay never overwrites. the plan flipped—regression first to kill the Qualtrics dependency, then rules and filters, then the workbench. MLS Grid runs in parallel.</p>\n\n<p>committed their MCA tool, MSA agent, and raw MLS exports to the private repo. theory section now includes their problem statement verbatim and closes the parity tolerance question. next: build R1 (regression), wire up the daily feed, and keep the appraiser in the loop on the workbench UX.</p>",
+      "project": null
+    },
+    {
       "date": "oct 06",
       "year": "2026",
       "body": "<p>rubric review pass on week 4. fixed the testing agent to use current copilot tooling and actually state what we're testing for. <code>AGENTS.md</code> got a real overhaul—cleaned up some claims that weren't quite right, added the env vars and middleware order so someone can actually follow the flow.</p>\n\n<p>the error handler now maps mongoose validation/cast errors to 400 instead of 500, which is more honest about what went wrong. two new integration tests cover it. all 77 passing. quote style in <code>voteService</code> is consistent now too.</p>",
