@@ -814,6 +814,18 @@ export const SITE = {
     {
       "date": "nov 29",
       "year": "2026",
+      "body": "<p>reworked the whole data pipeline — the warehouse is now the single source of truth, and everything else (residential, waterfront, condo data sets) is just filtered views of it. the app now opens on the data upload page instead of jumping straight to subjects, which makes sense because you can't do anything without data.</p>\n\n<p>merged the master sales history with the new warehouse export by listing number, keeping the newest row when there's a conflict. added a couple new columns too — side of the island (drawn by eye down whidbey's spine) and waterfront faces (pulled from the mls text). the stats check still sees 1,437 sales, which is good.</p>\n\n<p>dropped agent-only comments on read and documented all the naming flags so it's clear where each export gets handled, including that four-month gap between the two files. next is probably making sure the segment and trend step can actually work with this structure.</p>",
+      "project": null
+    },
+    {
+      "date": "nov 29",
+      "year": "2026",
+      "body": "built a local page that cracks open one sale to show what the demo actually runs on. it's got the raw facts, the location, listing events, all the columns the rules pull out, which models read which rows, and test counts. everything stays in the browser per <code>ADR-0009</code>, and the whole thing runs on the demo's own loader so you can see the guts. also made a companion artifact doc called \"The Sales Datum\" to explain what you're looking at.",
+      "project": null
+    },
+    {
+      "date": "nov 29",
+      "year": "2026",
       "body": "<p>got the warehouse export template locked down—116 fields covering all listing statuses, not just sales. turns out matrix has no field cap, so we went from the master's 32 core fields up to 84 more to capture everything we need for rebuilding the monthly stats (active counts, months of inventory, that kind of thing).</p>\n\n<p>first export is live: 1,886 listings across island + skagit, all statuses. documented the date fields carefully since <code>Inactive Date</code> and <code>Expiration Date</code> are the off-market markers—no weird one-day shifts like we've seen before. also included agent comments as-is since the appraiser wanted it, which means there's some phone numbers and access codes in there, so that's worth knowing.</p>\n\n<p>the template doc and raw data are both committed. ready to start pulling the monthly series.</p>",
       "project": null
     },
