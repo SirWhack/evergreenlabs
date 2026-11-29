@@ -814,6 +814,12 @@ export const SITE = {
     {
       "date": "nov 29",
       "year": "2026",
+      "body": "<p>got all 47 round 11 layouts wired up to live data—numbers flow from the engine, changes stick in the store, gaps show what's missing. maps use the real map object, everything's tested at 1440 and 420px with no errors or weird scrolling.</p>\n\n<p>separated demo chrome (the picker, reset, export button, all the annotation tools) from the actual app, so it's clear what's part of the product and what's just for testing. assignments now live in the browser—you can switch between past ones from the top bar, start fresh from an mls listing, or copy an old one. newer exports bring the whole cart over.</p>\n\n<p>ran through both his real export and a synthetic one across all 66 pages. no nulls, no nans, no surprises. next is probably making sure the annotations and marks actually mean something when you export them back out.</p>",
+      "project": null
+    },
+    {
+      "date": "nov 29",
+      "year": "2026",
       "body": "<p>got the demo pulling his actual MSA and MCA layouts live—segments showing his 11-26 table, market conditions rendering his v14.6.36 dashboard panel by panel. the engine now follows his exact R²-tiered method, trend smoothing, and cutoff logic.</p>\n\n<p>built a check that exports files his tools can read, and ran them side-by-side. MSA matched every row; MCA matched on R², DOF, stability, the gate, and all 48 comp adjustments. caught a window bug in his cutoff (excludes the start day, not the end). also found a data hole—almost no sales Dec 2021 through Jul 2022—that shifts the default time adjustment. documented the questions for him in <code>SESSION-3-PREP.md</code> and <code>STATUS.md</code>.</p>",
       "project": null
     },
