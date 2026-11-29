@@ -814,6 +814,12 @@ export const SITE = {
     {
       "date": "nov 29",
       "year": "2026",
+      "body": "added highway traffic noise as a map layer and location column using bts ntad 2022 road noise data (45–55 / 55–60 / 60+ dba leq24hr clipped to sr 525 & sr 20). market conditions now default to 36 months instead of every month, which matches how he actually looks at things. only 91 of 13,867 sales hit a noise band on his export, so the example model's rates aren't saying much yet—but the layout walks clean.",
+      "project": null
+    },
+    {
+      "date": "nov 29",
+      "year": "2026",
       "body": "<p>spent the session with the appraiser going through demo v4—he had solid feedback on what works and where he got stuck. pulled his answers into <code>SESSION-3-NOTES.md</code> and <code>SESSION-3-PREP.md</code> so we have the full transcript and his thinking.</p>\n\n<p>made a few moves based on what he said: market direction now pulls from his MCA instead of the regression's close-date rate (his words: \"i'm not using regression to measure market change\"), wording on the default layout switched from \"Live\" to \"Default\", and the competitive rule for same-side lots is on by default. also locked down the close-date filter so it respects his workspace settings across the new-model form and layouts 39A–C.</p>\n\n<p>checked the export too—subject's jet noise and city limits follow the map pin like they should, and the 66-layout walk is clean. left the traffic-noise work uncommitted for now since that's still cooking.</p>",
       "project": null
     },
