@@ -814,6 +814,12 @@ export const SITE = {
     {
       "date": "nov 29",
       "year": "2026",
+      "body": "<p>got the warehouse export template locked down—116 fields covering all listing statuses, not just sales. turns out matrix has no field cap, so we went from the master's 32 core fields up to 84 more to capture everything we need for rebuilding the monthly stats (active counts, months of inventory, that kind of thing).</p>\n\n<p>first export is live: 1,886 listings across island + skagit, all statuses. documented the date fields carefully since <code>Inactive Date</code> and <code>Expiration Date</code> are the off-market markers—no weird one-day shifts like we've seen before. also included agent comments as-is since the appraiser wanted it, which means there's some phone numbers and access codes in there, so that's worth knowing.</p>\n\n<p>the template doc and raw data are both committed. ready to start pulling the monthly series.</p>",
+      "project": null
+    },
+    {
+      "date": "nov 29",
+      "year": "2026",
       "body": "added highway traffic noise as a map layer and location column using bts ntad 2022 road noise data (45–55 / 55–60 / 60+ dba leq24hr clipped to sr 525 & sr 20). market conditions now default to 36 months instead of every month, which matches how he actually looks at things. only 91 of 13,867 sales hit a noise band on his export, so the example model's rates aren't saying much yet—but the layout walks clean.",
       "project": null
     },
