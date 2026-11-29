@@ -814,6 +814,12 @@ export const SITE = {
     {
       "date": "nov 29",
       "year": "2026",
+      "body": "<p>got the demo pulling his actual MSA and MCA layouts live—segments showing his 11-26 table, market conditions rendering his v14.6.36 dashboard panel by panel. the engine now follows his exact R²-tiered method, trend smoothing, and cutoff logic.</p>\n\n<p>built a check that exports files his tools can read, and ran them side-by-side. MSA matched every row; MCA matched on R², DOF, stability, the gate, and all 48 comp adjustments. caught a window bug in his cutoff (excludes the start day, not the end). also found a data hole—almost no sales Dec 2021 through Jul 2022—that shifts the default time adjustment. documented the questions for him in <code>SESSION-3-PREP.md</code> and <code>STATUS.md</code>.</p>",
+      "project": null
+    },
+    {
+      "date": "nov 29",
+      "year": "2026",
       "body": "rewrote the entity model around data sets and area definitions as ordered steps. the big shift: instead of versioning and pinning assignments, we freeze them when the report gets made—cleaner, less state to track. also nailed down how location rules work (one placement rule per area, jet noise mapped to navy zones). spent time with the appraiser's actual workflow to make sure the stages line up, and documented it all in <code>CONTEXT.md</code> and two new ADRs. feels like the model finally matches how the work actually happens.",
       "project": null
     },
