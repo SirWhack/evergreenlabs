@@ -814,6 +814,12 @@ export const SITE = {
     {
       "date": "nov 29",
       "year": "2026",
+      "body": "<p>spent the session with the appraiser going through demo v4—he had solid feedback on what works and where he got stuck. pulled his answers into <code>SESSION-3-NOTES.md</code> and <code>SESSION-3-PREP.md</code> so we have the full transcript and his thinking.</p>\n\n<p>made a few moves based on what he said: market direction now pulls from his MCA instead of the regression's close-date rate (his words: \"i'm not using regression to measure market change\"), wording on the default layout switched from \"Live\" to \"Default\", and the competitive rule for same-side lots is on by default. also locked down the close-date filter so it respects his workspace settings across the new-model form and layouts 39A–C.</p>\n\n<p>checked the export too—subject's jet noise and city limits follow the map pin like they should, and the 66-layout walk is clean. left the traffic-noise work uncommitted for now since that's still cooking.</p>",
+      "project": null
+    },
+    {
+      "date": "nov 29",
+      "year": "2026",
       "body": "<p>got all 47 round 11 layouts wired up to live data—numbers flow from the engine, changes stick in the store, gaps show what's missing. maps use the real map object, everything's tested at 1440 and 420px with no errors or weird scrolling.</p>\n\n<p>separated demo chrome (the picker, reset, export button, all the annotation tools) from the actual app, so it's clear what's part of the product and what's just for testing. assignments now live in the browser—you can switch between past ones from the top bar, start fresh from an mls listing, or copy an old one. newer exports bring the whole cart over.</p>\n\n<p>ran through both his real export and a synthetic one across all 66 pages. no nulls, no nans, no surprises. next is probably making sure the annotations and marks actually mean something when you export them back out.</p>",
       "project": null
     },
