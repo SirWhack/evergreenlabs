@@ -812,6 +812,48 @@ export const SITE = {
   ],
   "log": [
     {
+      "date": "nov 29",
+      "year": "2026",
+      "body": "rewrote the entity model around data sets and area definitions as ordered steps. the big shift: instead of versioning and pinning assignments, we freeze them when the report gets made—cleaner, less state to track. also nailed down how location rules work (one placement rule per area, jet noise mapped to navy zones). spent time with the appraiser's actual workflow to make sure the stages line up, and documented it all in <code>CONTEXT.md</code> and two new ADRs. feels like the model finally matches how the work actually happens.",
+      "project": null
+    },
+    {
+      "date": "nov 29",
+      "year": "2026",
+      "body": "figured out exactly what stats iQ is doing under the hood for m-estimation—it's statsmodels RLM with some specific tuning (<code>HuberT(1.345)</code>, MAD scaling, <code>cov=\"H1\"</code>). rebuilt the math from scratch and got within 6e-12 on a 12-variable model, which is basically exact. added two probe scripts and the raw capture so we can keep checking this holds up.",
+      "project": null
+    },
+    {
+      "date": "nov 28",
+      "year": "2026",
+      "body": "<p>got the stats iQ visual parity slice landed—data tab layout, interactive equation rendering, and four SVG diagnostic charts (residuals, q-q, scale-location, leverage) all matching the qualtrics reference now. pulled the mds seed verbatim from their export so the clustering should track. regression describe and diagnostics modules are wired up to feed the frontend.</p>\n\n<p>the equation interactivity was the fiddly part; had to nail the latex parsing to match their tooltip behavior. charts render cleanly but haven't stress-tested with truly massive datasets yet. specs are updated in <code>r3-statsiq-visual-parity.md</code> if someone needs to audit what we're claiming parity on.</p>",
+      "project": null
+    },
+    {
+      "date": "nov 28",
+      "year": "2026",
+      "body": "<p>got the qualtrics replacement workbench mostly wired up—exports pipeline, sqlite backing store, fastapi endpoints, and a cardport ui to browse responses. the export flow handles commentary, metadata, and raw data separately so you can pick what you need. still feels a bit rough around the edges (the ui is functional but not pretty), but the core plumbing works and you can actually move survey data in and out without touching qualtrics directly.</p>\n\n<p>noticed the sqlite schema is doing a lot of heavy lifting here; might need to revisit it once we start running real batches through. next is probably hooking up the actual survey ingestion and making sure the export formats play nice with downstream analysis.</p>",
+      "project": null
+    },
+    {
+      "date": "nov 28",
+      "year": "2026",
+      "body": "<p>got the prep engine scaffolded out—tokenizer, rule engine, stats iq importer, and a few filter/clean passes. mostly plumbing and structure right now, but it's solid enough to start feeding real data through. the <code>Clean</code> and overlay logic are still pretty bare, but at least the shape is there and things don't crash when you poke them.</p>\n\n<p>noticed the token handling is going to need some thought around edge cases (malformed input, weird delimiters). next up is probably wiring this into the actual appraisal flow and seeing where it breaks.</p>",
+      "project": null
+    },
+    {
+      "date": "nov 28",
+      "year": "2026",
+      "body": "<p>got the core regression engine working in pure python, with enough parity to MDS that the golden test suite passes. spent most of the time wiring up <code>describe.py</code> and <code>provenance.py</code> so we can actually track what's happening inside the models — turns out you need that stuff to debug anything. the engine handles the basics: fit, predict, residuals, r-squared. not fancy, but it works.</p>\n\n<p>next up is probably making the API less janky and adding some actual validation so bad inputs fail loudly instead of silently.</p>",
+      "project": null
+    },
+    {
+      "date": "nov 28",
+      "year": "2026",
+      "body": "<p>moved all the claude.ai artifacts into markdown and html so they're actually readable in version control. each whiteboard is now a <code>board.md</code> with tables and diagrams, and the 12 ui screens each get their own write-up of what controls live where and where the numbers come from. the raw json/html exports stay as backups just in case.</p>\n\n<p>also dropped the avm caution about showing estimate ranges to the subject—user's right that the appraiser owns every call anyway, so an estimate is just evidence of the thinking.</p>",
+      "project": null
+    },
+    {
       "date": "nov 26",
       "year": "2026",
       "body": "<p>locked down the appraiser's actual problem: they need to ditch the Qualtrics subscription and run regression + market segmentation on a daily MLS Grid feed instead. spent 8 rounds getting the full picture—9 Stats iQ projects, all the verbatim rules, parity checks (OLS matches to 10 sig figs), and the real close date semantics.</p>\n\n<p>accepted ADRs 0012–0016, which means we've got three adjustment methods the appraiser already verified, a versioned ruleset they authored, and a hard rule: overlay never overwrites. the plan flipped—regression first to kill the Qualtrics dependency, then rules and filters, then the workbench. MLS Grid runs in parallel.</p>\n\n<p>committed their MCA tool, MSA agent, and raw MLS exports to the private repo. theory section now includes their problem statement verbatim and closes the parity tolerance question. next: build R1 (regression), wire up the daily feed, and keep the appraiser in the loop on the workbench UX.</p>",
