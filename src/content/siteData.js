@@ -814,6 +814,12 @@ export const SITE = {
     {
       "date": "nov 30",
       "year": "2026",
+      "body": "fixed the warehouse service to actually respect each card's <code>imputation_enabled</code> flag—turns out the migrated jet noise cards were supposed to run with imputation off but we were doing it anyway. added a test to catch that. also cross-checked the neon backend read against what we've got documented and locked down the city-limits location rules as \"in_parts\" mode, plus noted where the waterfront dataset intentionally skips some shared clauses. a few things still open for m4 but the core behavior's solid now.",
+      "project": null
+    },
+    {
+      "date": "nov 30",
+      "year": "2026",
       "body": "<p>got the qualtrics replacement backend to parity. warehouse ingest pulls 116 columns from legacy MDS, strips free-text fields with a 3-hash chain, and feeds into a versioned transformation DAG. everything flows through SQLite with immutability triggers and targeted retractions, then gets validated against the original 1,437 rows — all 6 analyses land within floating-point tolerance.</p>\n\n<p>the parity gate is the real thing here: <code>WarehouseService</code> bootstraps, runs ingest + triage, then compares archived raw rows through the full pipeline. if profile versions, rule sets, or model baselines drift, it fails closed. also migrated 4 rule sets from the captured Stats iQ projects directly into <code>store/seeds/</code> — we adopt what's already been built.</p>\n\n<p>tests are green (421 passed), schema's locked down with the canonical field registry + alias shim, and geometry bundled for tri-state membership. next is wiring the API layer and hooking up the UI to actually use this thing.</p>",
       "project": null
     },
