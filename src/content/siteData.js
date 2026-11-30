@@ -814,6 +814,12 @@ export const SITE = {
     {
       "date": "nov 30",
       "year": "2026",
+      "body": "locked down the validation layer for saves—every store operation now checks boundaries, editions, and overlay targets before committing. added <code>definition_checks.py</code> to keep those rules in one place, and boundary parts can't shift after their first edition hits (schema v2 now enforces that). overlay writes get strict: no lat/long, no identity keys, no status tampering.\n\non the service side, subject inputs and verified locations now share a reader, and we're carrying a <code>parts_sha256</code> per boundary through run contexts so we can catch drift. parity held—greenbank still sitting at $764,022 / $728,661, pins green. 521 tests passing; one xfail on real data that we're tracking.",
+      "project": null
+    },
+    {
+      "date": "nov 30",
+      "year": "2026",
       "body": "fixed the warehouse service to actually respect each card's <code>imputation_enabled</code> flag—turns out the migrated jet noise cards were supposed to run with imputation off but we were doing it anyway. added a test to catch that. also cross-checked the neon backend read against what we've got documented and locked down the city-limits location rules as \"in_parts\" mode, plus noted where the waterfront dataset intentionally skips some shared clauses. a few things still open for m4 but the core behavior's solid now.",
       "project": null
     },
