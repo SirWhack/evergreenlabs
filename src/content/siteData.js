@@ -814,6 +814,12 @@ export const SITE = {
     {
       "date": "nov 30",
       "year": "2026",
+      "body": "got the export precedence plumbing working — <code>ingest_export</code> now records what you hand it, <code>confirm_export_precedence</code> appends decisions and rebuilds the pending list, and the whole thing actually works instead of throwing <code>NotImplementedError</code>. also wired up display labels so columns can have a friendly name separate from their identifier, and those labels stay frozen in the report snapshot so they don't drift around. tests are holding at 557 passing, parity still green, greenbank numbers unchanged.",
+      "project": null
+    },
+    {
+      "date": "nov 30",
+      "year": "2026",
       "body": "<p>finished wave 2 of m3 hardening. added a bunch of library-editing helpers to the service layer—<code>add_drawn_boundary</code>, <code>derive_rule_set</code>, column/formula builders with auto-allowed-values. the triage overlay report now flags incompatibilities, and subject verified values get type-checked on the way in.</p>\n\n<p>storage side: new <code>column_labels</code> table and an append-only log for export precedence decisions. the warehouse projection now merges backfill exports beneath overwrites, which should keep the precedence clean. greenbank still holding at $764k/$728k, pins are green.</p>\n\n<p>550 tests passing, one xfail on real data (expected). specs a, b, f, g covered.</p>",
       "project": null
     },
