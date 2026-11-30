@@ -814,6 +814,12 @@ export const SITE = {
     {
       "date": "nov 30",
       "year": "2026",
+      "body": "<p>finished wave 2 of m3 hardening. added a bunch of library-editing helpers to the service layer—<code>add_drawn_boundary</code>, <code>derive_rule_set</code>, column/formula builders with auto-allowed-values. the triage overlay report now flags incompatibilities, and subject verified values get type-checked on the way in.</p>\n\n<p>storage side: new <code>column_labels</code> table and an append-only log for export precedence decisions. the warehouse projection now merges backfill exports beneath overwrites, which should keep the precedence clean. greenbank still holding at $764k/$728k, pins are green.</p>\n\n<p>550 tests passing, one xfail on real data (expected). specs a, b, f, g covered.</p>",
+      "project": null
+    },
+    {
+      "date": "nov 30",
+      "year": "2026",
       "body": "locked down the validation layer for saves—every store operation now checks boundaries, editions, and overlay targets before committing. added <code>definition_checks.py</code> to keep those rules in one place, and boundary parts can't shift after their first edition hits (schema v2 now enforces that). overlay writes get strict: no lat/long, no identity keys, no status tampering.\n\non the service side, subject inputs and verified locations now share a reader, and we're carrying a <code>parts_sha256</code> per boundary through run contexts so we can catch drift. parity held—greenbank still sitting at $764,022 / $728,661, pins green. 521 tests passing; one xfail on real data that we're tracking.",
       "project": null
     },
