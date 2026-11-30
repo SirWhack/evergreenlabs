@@ -812,6 +812,12 @@ export const SITE = {
   ],
   "log": [
     {
+      "date": "nov 30",
+      "year": "2026",
+      "body": "<p>got the qualtrics replacement backend to parity. warehouse ingest pulls 116 columns from legacy MDS, strips free-text fields with a 3-hash chain, and feeds into a versioned transformation DAG. everything flows through SQLite with immutability triggers and targeted retractions, then gets validated against the original 1,437 rows — all 6 analyses land within floating-point tolerance.</p>\n\n<p>the parity gate is the real thing here: <code>WarehouseService</code> bootstraps, runs ingest + triage, then compares archived raw rows through the full pipeline. if profile versions, rule sets, or model baselines drift, it fails closed. also migrated 4 rule sets from the captured Stats iQ projects directly into <code>store/seeds/</code> — we adopt what's already been built.</p>\n\n<p>tests are green (421 passed), schema's locked down with the canonical field registry + alias shim, and geometry bundled for tri-state membership. next is wiring the API layer and hooking up the UI to actually use this thing.</p>",
+      "project": null
+    },
+    {
       "date": "nov 29",
       "year": "2026",
       "body": "<p>reworked the whole data pipeline — the warehouse is now the single source of truth, and everything else (residential, waterfront, condo data sets) is just filtered views of it. the app now opens on the data upload page instead of jumping straight to subjects, which makes sense because you can't do anything without data.</p>\n\n<p>merged the master sales history with the new warehouse export by listing number, keeping the newest row when there's a conflict. added a couple new columns too — side of the island (drawn by eye down whidbey's spine) and waterfront faces (pulled from the mls text). the stats check still sees 1,437 sales, which is good.</p>\n\n<p>dropped agent-only comments on read and documented all the naming flags so it's clear where each export gets handled, including that four-month gap between the two files. next is probably making sure the segment and trend step can actually work with this structure.</p>",
