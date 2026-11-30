@@ -814,6 +814,12 @@ export const SITE = {
     {
       "date": "nov 30",
       "year": "2026",
+      "body": "bumped warehouse schema to v3 and tightened up some loose ends. the old r3 app was spelling anchor names differently than we expected, so now we catch that mismatch early instead of silently drifting the window. also refusing unknown anchors outright instead of shrugging and moving on. 572 tests still passing, which is the real test.",
+      "project": null
+    },
+    {
+      "date": "nov 30",
+      "year": "2026",
       "body": "<p>spent the day fixing a bunch of edge cases that wave 0-3 review caught. the big one: <code>DagRuleSet</code> wasn't re-validating on save, so you could end up with an invalid ruleset that'd break on the next reload. also tightened up transactions so if a step fails, nothing gets left behind—no orphaned columns or half-baked state.</p>\n\n<p>there were some gnarlier bits too. shape boundaries now keep track of their current edition, and verified values actually use the ruleset's type declarations instead of the registry, which means retyped columns work correctly. the save preview and repoint reports now judge the new ruleset in isolation, so you actually see when a level gets dropped.</p>\n\n<p>570 tests passing, parity still green. feels solid.</p>",
       "project": null
     },
