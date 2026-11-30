@@ -814,6 +814,12 @@ export const SITE = {
     {
       "date": "nov 30",
       "year": "2026",
+      "body": "<p>spent the day fixing a bunch of edge cases that wave 0-3 review caught. the big one: <code>DagRuleSet</code> wasn't re-validating on save, so you could end up with an invalid ruleset that'd break on the next reload. also tightened up transactions so if a step fails, nothing gets left behind—no orphaned columns or half-baked state.</p>\n\n<p>there were some gnarlier bits too. shape boundaries now keep track of their current edition, and verified values actually use the ruleset's type declarations instead of the registry, which means retyped columns work correctly. the save preview and repoint reports now judge the new ruleset in isolation, so you actually see when a level gets dropped.</p>\n\n<p>570 tests passing, parity still green. feels solid.</p>",
+      "project": null
+    },
+    {
+      "date": "nov 30",
+      "year": "2026",
       "body": "got the export precedence plumbing working — <code>ingest_export</code> now records what you hand it, <code>confirm_export_precedence</code> appends decisions and rebuilds the pending list, and the whole thing actually works instead of throwing <code>NotImplementedError</code>. also wired up display labels so columns can have a friendly name separate from their identifier, and those labels stay frozen in the report snapshot so they don't drift around. tests are holding at 557 passing, parity still green, greenbank numbers unchanged.",
       "project": null
     },
