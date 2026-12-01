@@ -141,7 +141,7 @@ export const SITE = {
       "tags": [
         "JAVASCRIPT"
       ],
-      "meta": "updated nov 2026",
+      "meta": "updated dec 2026",
       "stack": "JavaScript",
       "status": "active",
       "featured": false,
