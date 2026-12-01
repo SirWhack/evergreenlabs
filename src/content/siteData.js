@@ -814,6 +814,12 @@ export const SITE = {
     {
       "date": "dec 01",
       "year": "2026",
+      "body": "<p>fixed a mess of import issues on the web side—chart libraries weren't loading as es modules, local exports weren't auto-discovering, and async view renders could fire before the dom was ready. rewired the module loader to handle both cases and added guards so views don't try to render into nothing. things should actually load now instead of throwing cryptic errors in the console.</p>",
+      "project": null
+    },
+    {
+      "date": "dec 01",
+      "year": "2026",
       "body": "<p>wired up the full 5-stage <code>WarehouseService</code> UI flow—intake, parse, validate, transform, export. snapshot exports are working, bridge between python and web is solid, and tests cover the main paths. docs got a refresh too.</p>\n\n<p>biggest surprise was how much cleaner the UI felt once the state machine was explicit instead of implicit. still some rough edges on error recovery, but the happy path is pretty tight.</p>",
       "project": null
     },
