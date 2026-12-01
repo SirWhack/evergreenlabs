@@ -812,6 +812,12 @@ export const SITE = {
   ],
   "log": [
     {
+      "date": "dec 01",
+      "year": "2026",
+      "body": "<p>wired up the full 5-stage <code>WarehouseService</code> UI flow—intake, parse, validate, transform, export. snapshot exports are working, bridge between python and web is solid, and tests cover the main paths. docs got a refresh too.</p>\n\n<p>biggest surprise was how much cleaner the UI felt once the state machine was explicit instead of implicit. still some rough edges on error recovery, but the happy path is pretty tight.</p>",
+      "project": null
+    },
+    {
       "date": "nov 30",
       "year": "2026",
       "body": "bumped warehouse schema to v3 and tightened up some loose ends. the old r3 app was spelling anchor names differently than we expected, so now we catch that mismatch early instead of silently drifting the window. also refusing unknown anchors outright instead of shrugging and moving on. 572 tests still passing, which is the real test.",
