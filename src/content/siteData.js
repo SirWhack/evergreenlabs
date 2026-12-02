@@ -812,6 +812,12 @@ export const SITE = {
   ],
   "log": [
     {
+      "date": "dec 02",
+      "year": "2026",
+      "body": "<p>redesigned the data sets, check & clean, and columns & rules editor views. the layout got a pass too—cleaner separation between the editing panels and the processing status area. moved a bunch of logic around in the bridge to keep the frontend from getting too tangled.</p>\n\n<p>the views are more consistent now, which should make it easier to add features later. still figuring out the best way to handle state sync between the editor and the processing pipeline, but it's working.</p>",
+      "project": null
+    },
+    {
       "date": "dec 01",
       "year": "2026",
       "body": "<p>fixed a mess of import issues on the web side—chart libraries weren't loading as es modules, local exports weren't auto-discovering, and async view renders could fire before the dom was ready. rewired the module loader to handle both cases and added guards so views don't try to render into nothing. things should actually load now instead of throwing cryptic errors in the console.</p>",
